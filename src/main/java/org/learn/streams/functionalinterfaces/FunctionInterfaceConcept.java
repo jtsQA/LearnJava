@@ -19,7 +19,7 @@ public class FunctionInterfaceConcept {
     */
 
     public static void main(String[] args) {
-//        function();
+        function();
         understandingFunctionalInterfaces();
     }
 

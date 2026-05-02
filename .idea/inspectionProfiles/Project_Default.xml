@@ -1,0 +1,40 @@
+<component name="InspectionProjectProfileManager">
+  <profile version="1.0">
+    <option name="myName" value="Project Default" />
+    <inspection_tool class="JavadocDeclaration" enabled="true" level="WARNING" enabled_by_default="true">
+      <option name="ADDITIONAL_TAGS" value="Listeners(ExtentReportListener.class),NoArgsConstructor:,AllArgsConstructor:,RequiredArgsConstructor:,Listeners(ScreenshotOnFailureListener.class)" />
+    </inspection_tool>
+    <inspection_tool class="ThrowablePrintStackTrace" enabled="true" level="WARNING" enabled_by_default="true">
+      <scope name="Tests" level="WARNING" enabled="false" />
+    </inspection_tool>
+    <inspection_tool class="groupsTestNG" enabled="true" level="WARNING" enabled_by_default="true">
+      <option name="groups">
+        <value>
+          <list size="21">
+            <item index="0" class="java.lang.String" itemvalue="binary" />
+            <item index="1" class="java.lang.String" itemvalue="json" />
+            <item index="2" class="java.lang.String" itemvalue="xml" />
+            <item index="3" class="java.lang.String" itemvalue="demo" />
+            <item index="4" class="java.lang.String" itemvalue="group1" />
+            <item index="5" class="java.lang.String" itemvalue="group3" />
+            <item index="6" class="java.lang.String" itemvalue="group2" />
+            <item index="7" class="java.lang.String" itemvalue="arithmetic" />
+            <item index="8" class="java.lang.String" itemvalue="groupA" />
+            <item index="9" class="java.lang.String" itemvalue="groupB" />
+            <item index="10" class="java.lang.String" itemvalue="browserGroup" />
+            <item index="11" class="java.lang.String" itemvalue="parallel" />
+            <item index="12" class="java.lang.String" itemvalue="initGroup" />
+            <item index="13" class="java.lang.String" itemvalue="skipped" />
+            <item index="14" class="java.lang.String" itemvalue="param" />
+            <item index="15" class="java.lang.String" itemvalue="data-driven" />
+            <item index="16" class="java.lang.String" itemvalue="factory-demo" />
+            <item index="17" class="java.lang.String" itemvalue="negative" />
+            <item index="18" class="java.lang.String" itemvalue="regression" />
+            <item index="19" class="java.lang.String" itemvalue="smoke" />
+            <item index="20" class="java.lang.String" itemvalue="security" />
+          </list>
+        </value>
+      </option>
+    </inspection_tool>
+  </profile>
+</component>

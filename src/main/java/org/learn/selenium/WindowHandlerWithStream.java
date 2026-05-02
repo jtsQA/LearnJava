@@ -1,19 +1,16 @@
 package org.learn.selenium;
 
+import org.learn.selenium.driver.BrowserType;
 import org.learn.selenium.driver.DriverManager;
 import org.openqa.selenium.By;
 import org.openqa.selenium.NoSuchWindowException;
 import org.openqa.selenium.WebDriver;
 
-import java.util.ArrayList;
-import java.util.List;
-
 public class WindowHandlerWithStream {
 
     public static void main(String[] args) {
 
-        List<String> footerList = new ArrayList<String>();
-        WebDriver driver = DriverManager.chromeBrowser();
+        WebDriver driver = DriverManager.initializeBrowser(BrowserType.CHROME);
 
         try {
             driver.get("https://www.rrc.texas.gov/resource-center/research/gis-viewer/gis-popup-blocker-test/#");

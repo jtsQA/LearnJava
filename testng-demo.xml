@@ -1,0 +1,100 @@
+<!--
+  ===================== testng-demo.xml =====================
+  START HERE: This is the master TestNG suite file for advanced TestNG concepts.
+  - Each <test> demonstrates different features: parallelism, group filtering, parameters, lifecycle, listeners, factories, etc.
+  - How to experiment:
+      * Change <groups> to include/exclude tests by group.
+      * Change <parameter> values to see how @Parameters/@Optional work.
+      * Add/remove <class> to run different test classes.
+      * Try running with different thread-count for parallelism.
+  - Group explanations:
+      * browserGroup: Tests related to browser parameterization.
+      * initGroup: Setup/init tests for group dependencies.
+      * skipped: Tests that are intentionally skipped.
+      * param: Tests that use XML parameters.
+      * factory: Tests created by @Factory.
+      * arithmetic, demo, groupA, groupB: See TestNGAnnotationDemo.java for details.
+  - Recommended reading order:
+      1. testng-demo.xml (this file)
+      2. TestNGConfigLifecycleDemo.java (lifecycle/config)
+      3. TestNGAnnotationDemo.java (annotation features)
+      4. ParallelParameterDemo1Test.java, ParallelParameterDemo2Test.java (parallel/param/group)
+      5. TestNGSimpleListener.java (listener demo)
+  - To experiment: change <groups>, <parameter>, or <classes> to see how TestNG responds.
+-->
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd" >
+<suite name="TestNG Advanced Reference Suite" parallel="tests" thread-count="4">
+  <!--
+    ParallelParameterDemo1Test:
+    - Demonstrates parallel execution, group filtering, XML parameters, group dependencies, parallel DataProvider, SoftAssert.
+    - Only runs tests in 'browserGroup' and 'initGroup'.
+  -->
+  <test name="ParallelParameterDemo1Test">
+    <parameter name="browser" value="chrome"/>
+    <parameter name="env" value="qa"/>
+    <groups>
+      <run>
+        <include name="browserGroup"/>
+        <include name="initGroup"/>
+      </run>
+    </groups>
+    <classes>
+      <class name="demo.testNG.ParallelParameterDemo1Test"/>
+    </classes>
+  </test>
+  <!--
+    ParallelParameterDemo2Test:
+    - Demonstrates parallel execution, group filtering, XML parameters (with @Optional), skipping, invocationCount, timeouts.
+    - Only runs tests in 'browserGroup', 'initGroup', 'skipped', and 'param'.
+  -->
+  <test name="ParallelParameterDemo2Test">
+    <parameter name="browser" value="firefox"/>
+    <parameter name="env" value="staging"/>
+    <parameter name="optionalParam" value="customValue"/>
+    <groups>
+      <run>
+        <include name="browserGroup"/>
+        <include name="initGroup"/>
+        <include name="skipped"/>
+        <include name="param"/>
+      </run>
+    </groups>
+    <classes>
+      <class name="demo.testNG.ParallelParameterDemo2Test"/>
+    </classes>
+  </test>
+  <!--
+    AnnotationFeaturesTest:
+    - Demonstrates all @Test annotation features, group dependencies, data providers, skipping, disabling, factory, listeners.
+    - Only runs tests in 'arithmetic', 'demo', 'groupA', 'groupB', 'param', 'skipped', 'factory'.
+  -->
+  <test name="AnnotationFeaturesTest">
+    <parameter name="user" value="advancedUser"/>
+    <parameter name="param1" value="1stValue"/>
+    <parameter name="param2" value="2ndValue"/>
+    <groups>
+      <run>
+        <include name="arithmetic"/>
+        <include name="demo"/>
+        <include name="groupA"/>
+        <include name="groupB"/>
+        <include name="param"/>
+        <include name="skipped"/>
+        <include name="factory"/>
+      </run>
+    </groups>
+    <classes>
+      <class name="demo.testNG.TestNGAnnotationDemo"/>
+    </classes>
+  </test>
+  <!--
+    ConfigDemoTest:
+    - Demonstrates all TestNG lifecycle/configuration annotations.
+    - Shows the order and effect of each configuration hook.
+  -->
+  <test name="ConfigDemoTest">
+    <classes>
+      <class name="demo.testNG.TestNGConfigLifecycleDemo"/>
+    </classes>
+  </test>
+</suite>

@@ -1,5 +1,8 @@
 package org.learn.selenium;
 
+import static org.learn.selenium.driver.BrowserType.CHROME;
+
+import org.learn.selenium.driver.BrowserType;
 import org.learn.selenium.driver.DriverManager;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
@@ -12,7 +15,7 @@ public class FooterLinksWithStream {
     public static void main(String[] args) {
 
         List<String> footerList = new ArrayList<String>();
-        WebDriver driver = DriverManager.chromeBrowser();
+        WebDriver driver = DriverManager.initializeBrowser(CHROME);
 
         try {
             driver.get("https://testvagrant.com/");

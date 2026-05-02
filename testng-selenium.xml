@@ -1,0 +1,74 @@
+<!--
+  ===================== testng-selenium.xml =====================
+  START HERE: This is the master TestNG suite file for Selenium learning (beginner to advanced).
+  - Each <test> demonstrates different Selenium concepts: basics, locators/waits, POM, advanced actions, parallelism.
+  - How to experiment:
+      * Change <groups> to include/exclude tests by group.
+      * Change <parameter> values to see how @Parameters/@Optional work.
+      * Add/remove <class> to run different Selenium test classes.
+      * Try running with different thread-count for parallelism.
+  - Recommended reading order:
+      1. testng-selenium.xml (this file)
+      2. SeleniumBasicsTest.java (WebDriver basics)
+      3. SeleniumLocatorsAndWaitsTest.java (locators/waits)
+      4. SeleniumPOMTest.java (Page Object Model)
+      5. SeleniumAdvancedActionsTest.java (actions, JS, popups)
+      6. SeleniumParallelTest.java (parallel/grid)
+-->
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd" >
+<suite name="Selenium Learning Suite" parallel="tests" thread-count="3">
+  <!--
+    Global parameters for browser and headless mode.
+    Supported browsers: chrome, firefox, edge, safari
+    Example: <parameter name="browser" value="firefox"/>
+             <parameter name="headless" value="true"/>
+    If not set, defaults to Chrome (see BaseSeleniumTest.java)
+  -->
+  <parameter name="browser" value="chrome"/>
+  <parameter name="headless" value="false"/>
+  <!--
+    SeleniumBasicsTest:
+    - Demonstrates WebDriver setup, navigation, finding elements, and teardown.
+  -->
+  <test name="SeleniumBasicsTest">
+    <classes>
+      <class name="demo.selenium.SeleniumBasicsTest"/>
+    </classes>
+  </test>
+  <!--
+    SeleniumLocatorsAndWaitsTest:
+    - Demonstrates locators (id, name, className, cssSelector, xpath) and waits (implicit, explicit, fluent).
+  -->
+  <test name="SeleniumLocatorsAndWaitsTest">
+    <classes>
+      <class name="demo.selenium.SeleniumLocatorsAndWaitsTest"/>
+    </classes>
+  </test>
+  <!--
+    SeleniumPOMTest:
+    - Demonstrates the Page Object Model (POM) pattern for maintainable Selenium tests.
+  -->
+  <test name="SeleniumPOMTest">
+    <classes>
+      <class name="demo.selenium.SeleniumPOMTest"/>
+    </classes>
+  </test>
+  <!--
+    SeleniumAdvancedActionsTest:
+    - Demonstrates advanced user interactions, JavaScript, popups, frames, windows, and alerts.
+  -->
+  <test name="SeleniumAdvancedActionsTest">
+    <classes>
+      <class name="demo.selenium.SeleniumAdvancedActionsTest"/>
+    </classes>
+  </test>
+  <!--
+    SeleniumParallelTest:
+    - Demonstrates parallel execution of Selenium tests using TestNG's parallel features.
+  -->
+  <test name="SeleniumParallelTest">
+    <classes>
+      <class name="demo.selenium.SeleniumParallelTest"/>
+    </classes>
+  </test>
+</suite>

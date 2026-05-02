@@ -1,85 +1,245 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-         xmlns="http://maven.apache.org/POM/4.0.0"
-         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
-    <modelVersion>4.0.0</modelVersion>
+  xmlns="http://maven.apache.org/POM/4.0.0"
+  xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
 
-    <groupId>org.learn</groupId>
-    <artifactId>LearnJava</artifactId>
-    <version>1.0-SNAPSHOT</version>
+  <groupId>org.learn</groupId>
+  <artifactId>LearnJava</artifactId>
+  <version>1.0-SNAPSHOT</version>
 
-    <properties>
-        <maven.compiler.source>17</maven.compiler.source>
-        <maven.compiler.target>17</maven.compiler.target>
-        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-    </properties>
+  <properties>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <java.version>17</java.version>
+    <maven.compiler.source>${java.version}</maven.compiler.source>
+    <maven.compiler.target>${java.version}</maven.compiler.target>
+  </properties>
 
-    <dependencies>
-        <dependency>
-            <groupId>io.github.bonigarcia</groupId>
-            <artifactId>webdrivermanager</artifactId>
-            <version>5.3.3</version>
-        </dependency>
-        <dependency>
-            <groupId>org.testng</groupId>
-            <artifactId>testng</artifactId>
-            <version>6.14.3</version>
-        </dependency>
-        <dependency>
-            <groupId>org.junit.jupiter</groupId>
-            <artifactId>junit-jupiter-api</artifactId>
-            <version>5.10.0-M1</version>
-        </dependency>
-        <dependency>
-            <groupId>org.seleniumhq.selenium</groupId>
-            <artifactId>selenium-java</artifactId>
-            <version>4.9.1</version>
-        </dependency>
-        <dependency>
-            <groupId>io.rest-assured</groupId>
-            <artifactId>rest-assured</artifactId>
-            <version>5.3.0</version>
-        </dependency>
-        <dependency>
-            <groupId>io.rest-assured</groupId>
-            <artifactId>json-schema-validator</artifactId>
-            <version>5.3.0</version>
-        </dependency>
-        <dependency>
-            <groupId>com.fasterxml.jackson.core</groupId>
-            <artifactId>jackson-databind</artifactId>
-            <version>2.15.2</version>
-        </dependency>
-        <dependency>
-            <groupId>org.assertj</groupId>
-            <artifactId>assertj-core</artifactId>
-            <version>3.24.2</version>
-        </dependency>
-        <dependency>
-            <groupId>org.apache.poi</groupId>
-            <artifactId>poi</artifactId>
-            <version>5.2.3</version>
-        </dependency>
-        <dependency>
-            <groupId>org.apache.poi</groupId>
-            <artifactId>poi-ooxml</artifactId>
-            <version>5.2.3</version>
-        </dependency>
-        <dependency>
-            <groupId>org.apache.poi</groupId>
-            <artifactId>poi-scratchpad</artifactId>
-            <version>5.2.3</version>
-        </dependency>
-        <dependency>
-            <groupId>org.apache.poi</groupId>
-            <artifactId>poi-excelant</artifactId>
-            <version>5.2.3</version>
-        </dependency>
-        <dependency>
-            <groupId>org.apache.poi</groupId>
-            <artifactId>poi-ooxml-schemas</artifactId>
-            <version>4.1.2</version>
-        </dependency>
-    </dependencies>
+  <dependencies>
+    <!--
+      Lombok: Reduces boilerplate code by generating getters, setters, constructors, and loggers at compile time.
+      Purpose: Simplifies Java code, especially for data classes and logging (@Slf4j).
+      Usage: Annotate classes with Lombok annotations (e.g., @Data, @Slf4j).
+      Docs: https://projectlombok.org/
+      Scope: provided (not needed at runtime)
+    -->
+    <dependency>
+      <groupId>org.projectlombok</groupId>
+      <artifactId>lombok</artifactId>
+      <version>1.18.34</version>
+      <scope>provided</scope>
+    </dependency>
+
+    <!--
+      TestNG: Core testing framework for unit, integration, and functional tests.
+      Purpose: Provides annotations, assertions, parallel execution, and advanced test configuration.
+      Usage: Annotate test classes/methods with @Test, @BeforeSuite, etc. Run with Maven Surefire or IDE.
+      Docs: https://testng.org/doc/
+    -->
+    <dependency>
+      <groupId>org.testng</groupId>
+      <artifactId>testng</artifactId>
+      <version>7.11.0</version>
+    </dependency>
+
+    <!--
+      Selenium Java: Automates browsers for UI testing.
+      Purpose: Enables browser automation for web application testing.
+      Usage: Use WebDriver API in test classes to control browsers (Chrome, Firefox, etc.).
+      Docs: https://www.selenium.dev/documentation/
+    -->
+    <dependency>
+      <groupId>org.seleniumhq.selenium</groupId>
+      <artifactId>selenium-java</artifactId>
+      <version>4.20.0</version>
+    </dependency>
+
+    <!--
+      WebDriverManager: Automatically manages browser drivers for Selenium.
+      Purpose: Simplifies driver management (no manual download needed).
+      Usage: Call WebDriverManager.chromedriver().setup() before creating WebDriver.
+      Docs: https://bonigarcia.dev/webdrivermanager/
+    -->
+    <dependency>
+      <groupId>io.github.bonigarcia</groupId>
+      <artifactId>webdrivermanager</artifactId>
+      <version>6.1.0</version>
+    </dependency>
+
+    <!--
+      Log4j2 (SLF4J Binding): Logging backend for SLF4J facade (used by @Slf4j).
+      Purpose: Provides high-performance, flexible logging for all test and main code.
+      Usage: Configure via log4j2.xml. Use log.info/debug/error in code with @Slf4j.
+      Docs: https://logging.apache.org/log4j/2.x/manual/configuration.html
+      Scope: compile (for both main and test logging)
+    -->
+    <dependency>
+      <groupId>org.apache.logging.log4j</groupId>
+      <artifactId>log4j-slf4j-impl</artifactId>
+      <version>2.20.0</version>
+      <scope>compile</scope>
+      <exclusions>
+        <!-- Exclude SLF4J 2.x if pulled transitively -->
+        <exclusion>
+          <groupId>org.slf4j</groupId>
+          <artifactId>slf4j-api</artifactId>
+        </exclusion>
+      </exclusions>
+    </dependency>
+    <dependency>
+      <groupId>org.apache.logging.log4j</groupId>
+      <artifactId>log4j-api</artifactId>
+      <version>2.20.0</version>
+      <scope>compile</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.apache.logging.log4j</groupId>
+      <artifactId>log4j-core</artifactId>
+      <version>2.20.0</version>
+      <scope>compile</scope>
+    </dependency>
+
+    <!--
+      AssertJ: Fluent assertions for better test readability and expressiveness.
+      Purpose: Provides a rich set of assertions for unit and integration tests.
+      Usage: Use AssertJ static imports in test classes (e.g., assertThat(...)).
+      Docs: https://assertj.github.io/doc/
+    -->
+    <dependency>
+      <groupId>org.assertj</groupId>
+      <artifactId>assertj-core</artifactId>
+      <version>3.24.2</version>
+    </dependency>
+
+    <!--
+      Rest-Assured: Simplifies REST API testing.
+      Purpose: Provides a DSL for HTTP requests and response validation.
+      Usage: Use given/when/then syntax in API test classes.
+      Docs: https://rest-assured.io/
+    -->
+    <dependency>
+      <groupId>io.rest-assured</groupId>
+      <artifactId>rest-assured</artifactId>
+      <version>5.3.0</version>
+    </dependency>
+    <dependency>
+      <groupId>io.rest-assured</groupId>
+      <artifactId>json-schema-validator</artifactId>
+      <version>5.5.5</version>
+      <!--      <scope>test</scope>-->
+    </dependency>
+    <!-- https://mvnrepository.com/artifact/org.json/json -->
+    <dependency>
+      <groupId>org.json</groupId>
+      <artifactId>json</artifactId>
+      <version>20250517</version>
+    </dependency>
+
+    <!--
+      Jackson Databind & XML: JSON and XML serialization/deserialization.
+      Purpose: Maps Java objects to/from JSON and XML for API and data-driven tests.
+      Usage: Use ObjectMapper for JSON, XmlMapper for XML.
+      Docs: https://github.com/FasterXML/jackson
+    -->
+    <dependency>
+      <groupId>com.fasterxml.jackson.core</groupId>
+      <artifactId>jackson-databind</artifactId>
+      <version>2.17.1</version>
+    </dependency>
+    <dependency>
+      <groupId>com.fasterxml.jackson.dataformat</groupId>
+      <artifactId>jackson-dataformat-xml</artifactId>
+      <version>2.17.1</version>
+    </dependency>
+
+    <!--
+      Apache POI: Excel and Office file support for data-driven testing.
+      Purpose: Read/write Excel files for test data and reporting.
+      Usage: Use POI API to read/write .xls/.xlsx files in tests.
+      Docs: https://poi.apache.org/
+    -->
+    <dependency>
+      <groupId>org.apache.poi</groupId>
+      <artifactId>poi-scratchpad</artifactId>
+      <version>5.2.3</version>
+    </dependency>
+    <dependency>
+      <groupId>org.apache.poi</groupId>
+      <artifactId>poi-excelant</artifactId>
+      <version>5.4.0</version>
+    </dependency>
+    <dependency>
+      <groupId>org.apache.poi</groupId>
+      <artifactId>poi-ooxml-schemas</artifactId>
+      <version>4.1.2</version>
+    </dependency>
+
+    <!--
+      Allure TestNG: Advanced reporting for TestNG tests.
+      Purpose: Generates rich, interactive test reports.
+      Usage: Annotate tests with @Step, @Attachment, etc. Run allure serve for reports.
+      Docs: https://docs.qameta.io/allure/
+      Scope: test
+    -->
+    <dependency>
+      <!-- Allure TestNG integration for advanced reporting -->
+      <groupId>io.qameta.allure</groupId>
+      <artifactId>allure-testng</artifactId>
+      <version>2.29.1</version>
+      <scope>test</scope>
+    </dependency>
+
+    <!--
+      ExtentReports: Customizable HTML reporting for test results.
+      Purpose: Provides detailed, interactive HTML reports for test runs.
+      Usage: Use ExtentReports API in test listeners or after test execution.
+      Docs: http://extentreports.com/docs/versions/5/java/
+    -->
+    <dependency>
+      <groupId>com.aventstack</groupId>
+      <artifactId>extentreports</artifactId>
+      <version>5.1.1</version>
+    </dependency>
+
+    <!--
+      SLF4J API: Required for Log4j2 SLF4J binding. Must use 1.7.x for compatibility with log4j-slf4j-impl 2.x.
+      Purpose: Provides the SLF4J logging API used by @Slf4j and log4j-slf4j-impl.
+      Usage: Required for all SLF4J-based logging in the project.
+      Docs: https://www.slf4j.org/manual.html
+      Version: 1.7.36 (latest 1.x, compatible with Log4j2 2.20.0)
+    -->
+    <dependency>
+      <groupId>org.slf4j</groupId>
+      <artifactId>slf4j-api</artifactId>
+      <version>1.7.36</version>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-surefire-plugin</artifactId>
+        <version>3.2.5</version>
+        <configuration>
+          <!-- Use the improved TestNG annotation demo suite -->
+          <suiteXmlFiles>
+            <suiteXmlFile>testng.xml</suiteXmlFile>
+            <!--            <suiteXmlFile>testng-demo.xml</suiteXmlFile>-->
+            <!--            <suiteXmlFile>testng-selenium.xml</suiteXmlFile>-->
+          </suiteXmlFiles>
+        </configuration>
+      </plugin>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-compiler-plugin</artifactId>
+        <version>3.13.0</version>
+        <configuration>
+          <source>17</source>
+          <target>17</target>
+        </configuration>
+      </plugin>
+    </plugins>
+  </build>
 
 </project>

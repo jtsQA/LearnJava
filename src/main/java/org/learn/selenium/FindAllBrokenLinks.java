@@ -1,5 +1,6 @@
 package org.learn.selenium;
 
+import org.learn.selenium.driver.BrowserType;
 import org.learn.selenium.driver.DriverManager;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
@@ -26,7 +27,7 @@ public class FindAllBrokenLinks {
         try {
             validLinks = new ArrayList<>();
             invalidLinks = new ArrayList<>();
-            driver = DriverManager.safariBrowserHeadless();
+            driver = DriverManager.initializeBrowser(BrowserType.CHROME_HEADLESS);
             driver.get("https://www.amazon.in/");
             List<WebElement> links = driver.findElements(By.tagName("a"));
 
@@ -72,14 +73,14 @@ public class FindAllBrokenLinks {
         try {
             validLinks = new ArrayList<>();
             invalidLinks = new ArrayList<>();
-            driver = DriverManager.chromeBrowserHeadless();
+            driver = DriverManager.initializeBrowser(BrowserType.CHROME_HEADLESS);
             driver.get("https://www.amazon.in/");
             List<WebElement> links = driver.findElements(By.tagName("a"));
 
             t1 = System.currentTimeMillis();
             links.stream()
                     .map(link -> link.getAttribute("href"))
-                    .filter(url -> url != null && !(url.isEmpty() && url.isBlank()))
+                    .filter(url -> url != null && !url.isEmpty())
                     .forEach(url -> {
                         try {
                             HttpsURLConnection connection = (HttpsURLConnection) new URL(url).openConnection();
@@ -97,22 +98,21 @@ public class FindAllBrokenLinks {
             t2 = System.currentTimeMillis();
             System.out.println("Total execution time in seconds: " + (t2 - t1) / 1000);
 
-            System.out.println("\n Valid links are: ");
-            long validCount = validLinks.stream()
-                    .peek(System.out::println)
-                    .count();
-            System.out.println("Valid links count = " + validCount);
+            System.out.println("\nValid links are:");
+            validLinks.forEach(System.out::println);
+            System.out.println("Valid links count = " + validLinks.size());
 
-            System.out.println("\n Invalid links are: ");
-            long invalidCount = invalidLinks.stream()
-                    .peek(System.out::println)
-                    .count();
-            System.out.println("Invalid links count = " + invalidCount);
+            System.out.println("\nInvalid links are:");
+            invalidLinks.forEach(System.out::println);
+            System.out.println("Invalid links count = " + invalidLinks.size());
 
         } catch (Exception e) {
+            System.err.println("An error occurred during link validation: " + e.getMessage());
             e.printStackTrace();
         } finally {
-            driver.quit();
+            if (driver != null) {
+                driver.quit();
+            }
         }
     }
 }

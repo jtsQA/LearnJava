@@ -29,5 +29,6 @@ public abstract class CommonEnum {
         return plan;
     }
 
-    
+
 }
+

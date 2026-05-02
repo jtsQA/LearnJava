@@ -44,7 +44,7 @@ public class LongestUniqueSubstring {
         int maxLength = 0;
         int maxStartIndex = 0;
 
-        if (str == null || str.isEmpty() || str.isBlank()) {
+        if (str == null || str.isEmpty()) {
             System.out.println("\nString is empty!");
         } else {
             int n = str.length();
@@ -70,3 +70,4 @@ public class LongestUniqueSubstring {
     }
 
 }
+
