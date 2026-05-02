@@ -12,98 +12,60 @@ import org.openqa.selenium.safari.SafariOptions;
 
 public class DriverManager {
 
-    private static WebDriver driver;
-
-    public static WebDriver initializeBrowser(String browser) {
-        return switch (browser) {
-            case "chrome" -> chromeBrowser();
-            case "safari" -> safariBrowser();
-            case "edge" -> edgeBrowser();
-            case "firefox" -> fifrefoxBrowser();
-            default -> chromeBrowserHeadless();
+    /**
+     * Initializes a WebDriver instance based on the browser type.
+     * @param browserType the browser type enum
+     * @return a new WebDriver instance
+     */
+    public static WebDriver initializeBrowser(BrowserType browserType) {
+        if (browserType == null) {
+            throw new IllegalArgumentException("BrowserType cannot be null");
+        }
+        return switch (browserType) {
+            case CHROME -> createChromeDriver(false);
+            case CHROME_HEADLESS -> createChromeDriver(true);
+            case SAFARI -> createSafariDriver(false);
+            case SAFARI_HEADLESS -> createSafariDriver(true);
+            case EDGE -> createEdgeDriver();
+            case FIREFOX -> createFirefoxDriver();
         };
     }
 
-    public static WebDriver chromeBrowserHeadless() {
+    /**
+     * Overloaded method for backward compatibility with string input.
+     */
+    public static WebDriver initializeBrowser(String browser) {
+        return initializeBrowser(BrowserType.fromString(browser));
+    }
 
-        // Set path to chromedriver executable
+    private static WebDriver createChromeDriver(boolean headless) {
         WebDriverManager.chromedriver().setup();
-
-        // Set Chrome options
         ChromeOptions options = new ChromeOptions();
-        options.addArguments("--headless"); // Enable headless mode
-
-        // Create ChromeDriver instance with headless options
-        driver = new ChromeDriver(options);
-
-        return driver;
+        if (headless) {
+            options.addArguments("--headless");
+        }
+        return new ChromeDriver(options);
     }
 
-    public static WebDriver chromeBrowser() {
-
-        // Set path to chromedriver executable
-        WebDriverManager.chromedriver().setup();
-
-        // Create ChromeDriver instance
-        driver = new ChromeDriver();
-
-        return driver;
-    }
-
-    public static WebDriver safariBrowserHeadless() {
-
-        // Set up the Safari executable driver
+    private static WebDriver createSafariDriver(boolean headless) {
         WebDriverManager.safaridriver().setup();
-
-        // Set Safari options
         SafariOptions options = new SafariOptions();
         options.setCapability("safari:automaticInspection", false);
         options.setCapability("safari:automaticProfiling", false);
-
-        // Create SafariDriver instance
-        driver = new SafariDriver(options);
-
-        // Set Safari window position off-screen
-        driver.manage().window().setPosition(new Point(-2000, 0));
-
-        return driver;
+        WebDriver safariDriver = new SafariDriver(options);
+        if (headless) {
+            safariDriver.manage().window().setPosition(new Point(-2000, 0));
+        }
+        return safariDriver;
     }
 
-    public static WebDriver safariBrowser() {
-
-        // Set up the Safari executable driver
-        WebDriverManager.safaridriver().setup();
-
-        // Set Safari options
-        SafariOptions options = new SafariOptions();
-        options.setCapability("safari:automaticInspection", false);
-        options.setCapability("safari:automaticProfiling", false);
-
-        // Create SafariDriver instance
-        driver = new SafariDriver(options);
-
-        return driver;
-    }
-
-    public static WebDriver edgeBrowser() {
-
-        // Set path to edgedriver executable
+    private static WebDriver createEdgeDriver() {
         WebDriverManager.edgedriver().setup();
-
-        // Create EdgeDriver instance
-        driver = new EdgeDriver();
-
-        return driver;
+        return new EdgeDriver();
     }
 
-    public static WebDriver fifrefoxBrowser() {
-
-        // Set path to firefoxdriver executable
+    private static WebDriver createFirefoxDriver() {
         WebDriverManager.firefoxdriver().setup();
-
-        // Create FirefoxDriver instance
-        driver = new FirefoxDriver();
-
-        return driver;
+        return new FirefoxDriver();
     }
 }

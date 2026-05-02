@@ -9,7 +9,7 @@ public class FileUpload {
 
     public static void main(String[] args) {
 
-        WebDriver driver = DriverManager.chromeBrowser();
+        WebDriver driver = DriverManager.initializeBrowser("chrome");
 
         try {
             driver.get("https://tinywow.com/image/to-text");

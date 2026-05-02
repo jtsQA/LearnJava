@@ -4,11 +4,15 @@ import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import io.restassured.RestAssured;
 import io.restassured.http.ContentType;
+import io.restassured.http.Method;
 import io.restassured.module.jsv.JsonSchemaValidator;
 import io.restassured.response.Response;
-import org.junit.jupiter.api.Test;
+//import org.junit.jupiter.api.Test;
+import io.restassured.specification.RequestSpecification;
 import org.learn.concepts.EncodeDecode;
+import org.testng.annotations.Test;
 import org.utils.FilesHandler;
+import org.json.JSONObject;
 
 import static io.restassured.RestAssured.given;
 import static org.hamcrest.Matchers.*;
@@ -16,7 +20,7 @@ import static org.hamcrest.Matchers.*;
 public class ApiRequestPostTest {
 
     @Test
-    public void testPostRequest() {
+    public void testPostRequest_01() {
         // Define base URI and path
         RestAssured.baseURI = "https://gorest.co.in/public/v2";
         String path = "/users";
@@ -56,6 +60,7 @@ public class ApiRequestPostTest {
 
                 // Validate response against schema
                 .body(JsonSchemaValidator.matchesJsonSchemaInClasspath(System.getProperty("user.dir") + "src/main/java/org/schemas/response-schema-new-user.json"))
+//                .body(JsonSchemaValidator.matchesJsonSchemaInClasspath("response-schema-new-user.json"))
                 .extract().response();
 
         // Get response body as a string
@@ -66,6 +71,42 @@ public class ApiRequestPostTest {
         String contentType = response.header("Content-Type");
         System.out.println("Content-Type: " + contentType);
     }
+
+    @Test
+    public void testPostRequest_02() {
+        RestAssured.baseURI = "https://gorest.co.in/public/v2";
+        RestAssured.basePath = "/users";
+
+        User user = new User("amy joan", "female", "amy.joan23@email.com", "active");
+
+        RestAssured.given()
+            .header("Authorization", EncodeDecode.decodeData(FilesHandler.getConfigValue("token")))
+            .contentType(ContentType.JSON)
+            .body(user.toString())
+            .when()
+            .accept("application/json")
+            .log().all() // Log request details
+            .post();
+
+        // Validate response code
+        RestAssured.expect()
+            .statusCode(201)
+            .contentType(ContentType.JSON)
+            .time(lessThan(9000L))
+            .body(notNullValue())
+            .body(JsonSchemaValidator.matchesJsonSchema(asJsonObject(user)));
+
+    }
+
+
+    public static String asJsonObject(Object obj) {
+        try {
+            return new JSONObject(obj).toString(4);
+        } catch (Exception ex) {
+            return obj.toString();
+        }
+    }
+
 
 }
 

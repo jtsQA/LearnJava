@@ -1,17 +1,25 @@
 <!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
 <suite name="Practice suite" parallel="tests" thread-count="2">
-    <test name="ChromeTests">
-        <parameter name="browser" value="chrome"/>
-        <classes>
-            <class name="testNGTests.FirstTest"/>
-            <class name="testNGTests.SecondTest"/>
-        </classes>
-    </test>
-    <test name="SafariTests" parallel="tests" thread-count="2">
-        <parameter name="browser" value="safari"/>
-        <classes>
-            <class name="testNGTests.FirstTest"/>
-            <class name="testNGTests.SecondTest"/>
-        </classes>
-    </test>
+  <test name="ChromeTests">
+    <parameter name="browser" value="chrome"/>
+    <groups>
+      <run>
+        <include name="binary"/>
+        <include name="json"/>
+      </run>
+    </groups>
+    <classes>
+      <!--            <class name="testNGTests.FirstTest"/>-->
+      <!--            <class name="testNGTests.SecondTest"/>-->
+      <!--            <class name="testNGTests.ThirdTest"/>-->
+      <class name="testNGTests.SerializationTest"/>
+    </classes>
+  </test>
+  <!--    <test name="SafariTests" parallel="tests" thread-count="2">-->
+  <!--        <parameter name="browser" value="safari"/>-->
+  <!--        <classes>-->
+  <!--            <class name="testNGTests.FirstTest"/>-->
+  <!--            <class name="testNGTests.SecondTest"/>-->
+  <!--        </classes>-->
+  <!--    </test>-->
 </suite>
